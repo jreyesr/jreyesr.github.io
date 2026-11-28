@@ -19,8 +19,8 @@
 
             <div>
             <p><small>Published on {{ .Params.date.Format "2006-01-02T15:04" }} America/Guayaquil</small></p>
-            <p><small>View this post's <a href="{{ with .OutputFormats.Get "aiaudit" }}{{ .RelPermalink }}{{ end }}">AI Audit</a> (score: {{ default 0.0 (index (index .Site.Data.aiAudit
-            .File.ContentBaseName) "totalPoints") }})</small></p>
+            {{ with .OutputFormats.Get "aiaudit" }}<p><small>View this post's <a href="{{ .RelPermalink }}">AI Audit</a> (score: {{ default 0.0 (index (index .Site.Data.aiAudit
+            .File.ContentBaseName) "totalPoints") }})</small></p>{{ end }}
             </div>
 
             {{ range .Params.series }}
@@ -49,7 +49,7 @@
             {{ end }}
             {{ end }}
             {{ end }}
-            
+
             {{ .Content }}
         </div>
         {{ partial "post-info.html" . }}
