@@ -14,13 +14,13 @@
             </ul>
         {{ end }}
         <div class="copyright">
-            <p>© {{ if isset .Site.Params "author"}}{{ .Site.Params.author }}, {{end}}{{ now.Year }}<br>
+            <p>© {{ if isset .Site.Params "author"}}{{ .Site.Params.author.name }}, {{end}}2023-{{ now.Year }}<br>
             {{ i18n "powered" }} <a target="_blank" rel="noopener noreferrer" href="https://gohugo.io/">Hugo</a>, {{ i18n "theme" }} <a target="_blank" rel="noopener noreferrer" href="https://github.com/mitrichius/hugo-theme-anubis">Anubis</a>.<br>
             {{ partial "footer-extra.html" . }}
-            </p>  
-        </div> 
+            </p>
+        </div>
 
-        {{ partial "theme-switcher.html" . }}   
+        {{ partial "theme-switcher.html" . }}
     </div>
 
     {{ partial "h-card.html" . }}

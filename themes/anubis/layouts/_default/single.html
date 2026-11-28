@@ -6,8 +6,8 @@
         {{ end }}
         </nav>
     {{ end }}
-    
-    
+
+
 
     <article class="post h-entry">
         <div class="post-header">
@@ -16,18 +16,20 @@
 
                 {{ partial "post-language-switcher.html" . }}
             </header>
-            
+
             <div>
-            <small>Published on {{ .Params.date.Format "2006-01-02T15:04" }} America/Guayaquil</small>
+            <p><small>Published on {{ .Params.date.Format "2006-01-02T15:04" }} America/Guayaquil</small></p>
+            <p><small>View this post's <a href="{{ with .OutputFormats.Get "aiaudit" }}{{ .RelPermalink }}{{ end }}">AI Audit</a> (score: {{ default 0.0 (index (index .Site.Data.aiAudit
+            .File.ContentBaseName) "totalPoints") }})</small></p>
             </div>
-            
+
             {{ range .Params.series }}
             <div>
             <small>This post is part of a series: <a href="/series/{{ . }}">{{ . }}</a></small>
             </div>
             {{ end }}
         </div>
-        
+
         {{ if and (gt .WordCount 400 ) (.Params.toc) }}
         <aside>
             <header>
@@ -36,7 +38,7 @@
             {{ .TableOfContents }}
         </aside>
         {{ end }}
-        
+
         <div class="content e-content">
             {{ if or (.Store.Get "hasObservable") .Params.observable }}
             {{ with .Resources.Get "observable/dist/index.html" }}
@@ -52,7 +54,7 @@
         </div>
         {{ partial "post-info.html" . }}
     </article>
-    
+
 
 
     {{ if gt .Site.Params.readNextPosts 0 }}
@@ -74,7 +76,7 @@
     {{ if not .Params.disableComments }}
         {{ partial "comments.html" . }}
     {{ end }}
-    
+
     {{ if .Page.Store.Get "hasMermaid" }}
       <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs';
