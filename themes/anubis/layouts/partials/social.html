@@ -5,14 +5,14 @@
 <ul class="social-icons">
 
 {{ range $.Site.Params.Social }}
-    {{ if and (isset $.Site.Data.social.social_icons .id) (isset . "url") }}
+    {{ if and (isset hugo.Data.social.social_icons .id) (isset . "url") }}
         <li>
             <a {{ printf "href=%q" .url | safeHTMLAttr }} title="{{ humanize .id }}" rel="me">
             {{ partial "font-awesome.html" (dict "iconName" .id "custom" false) }}
             </a>
         </li>
-    {{ else if and (isset $.Site.Data.social.social_icons .id) (isset . "name") }}
-        {{ $url := index $.Site.Data.social.social_icons .id }}
+    {{ else if and (isset hugo.Data.social.social_icons .id) (isset . "name") }}
+        {{ $url := index hugo.Data.social.social_icons .id }}
         {{ $ref := printf $url .name }}
         <li>
             <a {{ printf "href=%q" $ref | safeHTMLAttr }} title="{{ humanize .id }}" rel="me">
